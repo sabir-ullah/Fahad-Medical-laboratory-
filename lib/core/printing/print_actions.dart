@@ -1,5 +1,9 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+// printing's PdfPreview still uses the legacy Material library, so its
+// buttons need a legacy Material ancestor. Remove once printing migrates.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -27,11 +31,14 @@ Future<void> previewPdf(BuildContext context, pw.Document document) async {
         child: SizedBox(
           width: 920,
           height: 720,
-          child: PdfPreview(
-            build: (_) async => bytes,
-            canChangeOrientation: false,
-            canChangePageFormat: false,
-            canDebug: false,
+          child: legacy.Material(
+            type: legacy.MaterialType.transparency,
+            child: PdfPreview(
+              build: (_) async => bytes,
+              canChangeOrientation: false,
+              canChangePageFormat: false,
+              canDebug: false,
+            ),
           ),
         ),
       );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/constants/app_info.dart';
@@ -22,6 +22,13 @@ class MediLabApp extends ConsumerWidget {
       themeMode: themeMode,
       routerConfig: router,
       scrollBehavior: const MaterialScrollBehavior().copyWith(scrollbars: true),
+      // printing and fl_chart still use package:flutter/material.dart. The
+      // bridge passes our theme and localizations to their widgets. Remove it
+      // once both packages move to material_ui.
+      builder: (context, child) {
+        // ignore: deprecated_member_use
+        return MaterialUiCompatibilityBridge(child: child!);
+      },
     );
   }
 }
