@@ -1,9 +1,9 @@
 ; Inno Setup script for the offline Windows build.
-; Compile with: ISCC.exe installer\FahadMedicalLaboratory.iss
+; Compile with: ISCC.exe installer\FahadMedicalLaboratory.iss (the setup .exe is written to this folder)
 ; The Release folder must already exist from: flutter build windows --release
 
 #define AppName "Fahad Medical Laboratory"
-#define AppVersion "0.2.0"
+#define AppVersion "0.2.1"
 #define AppPublisher "Fahad Medical Laboratory"
 #define AppExe "FML.exe"
 #define ReleaseDir "..\build\windows\x64\runner\Release"
@@ -17,7 +17,7 @@ AppVerName={#AppName} {#AppVersion}
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
-OutputDir=..\dist
+OutputDir=.
 OutputBaseFilename=FahadMedicalLaboratory-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
@@ -25,6 +25,7 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\{#AppExe}
+SetupIconFile=..\windows\runner\resources\app_icon.ico
 MinVersion=10.0
 
 [Languages]

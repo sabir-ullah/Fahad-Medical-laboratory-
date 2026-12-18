@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 - 2026-12-18
+
+- Fahad Medical Laboratory branding: name, address, phone, report signatures, logo and icons.
+- Moved from `package:flutter/material.dart` to `package:material_ui`.
+- Installer: the setup file is written to the `installer` folder and uses the Fahad icon.
+
 ## 0.2.0 — Daily laboratory workflow
 
 The workstation now stores patients, orders, results, and bills in a local SQLite database and can print a report.

@@ -9,5 +9,5 @@ abstract final class AppInfo {
   static const String appName = 'FML';
   static const String shortName = 'MediLab';
   static const String tagline = 'Offline laboratory workstation';
-  static const String version = '0.2.0';
+  static const String version = '0.2.1';
 }
